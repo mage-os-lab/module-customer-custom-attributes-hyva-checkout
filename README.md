@@ -52,7 +52,12 @@ The browser script, the saved-address notice and the field templates stay in the
 
 ## Installation
 
+Install the [main module](https://github.com/mage-os-lab/module-customer-custom-attributes) first. The packages are not on
+Packagist or the Mage-OS repository yet, so add the GitHub repositories:
+
 ```bash
+composer config repositories.mageos-cca vcs https://github.com/mage-os-lab/module-customer-custom-attributes
+composer config repositories.mageos-cca-hyva vcs https://github.com/mage-os-lab/module-customer-custom-attributes-hyva-checkout
 composer require mage-os/module-customer-custom-attributes-hyva-checkout
 bin/magento module:enable MageOS_CustomerCustomAttributesHyvaCheckout
 bin/magento setup:upgrade
