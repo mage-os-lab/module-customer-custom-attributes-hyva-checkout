@@ -8,6 +8,8 @@ For what the module does, see the [user guide](https://github.com/mage-os-lab/mo
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-14
+
 ### Added
 - `SECURITY.md`: how to report a vulnerability.
 - README: the GitHub repositories to add before `composer require`.
