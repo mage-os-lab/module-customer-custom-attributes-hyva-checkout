@@ -8,6 +8,10 @@ For what the module does, see the [user guide](https://github.com/mage-os-lab/mo
 
 ## [Unreleased]
 
+### Fixed
+- The module tells the main module which orders Hyvä Checkout places (`Plugin/MarkHyvaCheckoutOrder`). Other storefront orders (PayPal
+  Express, a website with the Luma checkout) are no longer treated as placed from the customer attribute sections.
+
 ## [0.1.3] - 2026-12-14
 
 ### Added

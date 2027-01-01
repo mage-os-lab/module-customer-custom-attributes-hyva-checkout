@@ -30,6 +30,9 @@ checkout it is on the last step only. It stores the typed values on the quote (n
 the order while a required value is missing and refreshes the other sections when a rule may show or hide their fields. The logic
 is in the main module's `Model/Checkout/CustomerCheckoutAttributes`.
 
+`Plugin/MarkHyvaCheckoutOrder` marks an order while Hyvä Checkout's Place Order places it (`Model/Checkout/HyvaCheckoutSections`, a source
+of the main module's `CheckoutSections`). Only for these orders the main module enforces the required fields of the sections.
+
 The browser script, the saved-address notice and the field templates stay in the main module.
 
 ## Hyvä Checkout versions

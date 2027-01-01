@@ -21,6 +21,17 @@
             </argument>
         </arguments>
     </type>
+    <!-- Orders placed by Hyvä Checkout come from a page with the customer attribute sections; other storefront orders do not -->
+    <type name="Hyva\Checkout\Model\Magewire\Payment\PlaceOrderServiceInterface">
+        <plugin name="mageos_cca_mark_hyva_checkout_order" type="MageOS\CustomerCustomAttributesHyvaCheckout\Plugin\MarkHyvaCheckoutOrder"/>
+    </type>
+    <type name="MageOS\CustomerCustomAttributes\Model\Checkout\CheckoutSections">
+        <arguments>
+            <argument name="sources" xsi:type="array">
+                <item name="hyva_checkout" xsi:type="object">MageOS\CustomerCustomAttributesHyvaCheckout\Model\Checkout\HyvaCheckoutSections</item>
+            </argument>
+        </arguments>
+    </type>
     <!-- Customer attributes at the position "shipping_address_above" -->
     <virtualType name="MageOSCcaCheckoutShippingAddressAbove" type="MageOS\CustomerCustomAttributesHyvaCheckout\Magewire\CustomerAttributes">
         <arguments>
