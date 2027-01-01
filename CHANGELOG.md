@@ -12,6 +12,12 @@ For what the module does, see the [user guide](https://github.com/mage-os-lab/mo
 - The module tells the main module which orders Hyvä Checkout places (`Plugin/MarkHyvaCheckoutOrder`). Other storefront orders (PayPal
   Express, a website with the Luma checkout) are no longer treated as placed from the customer attribute sections.
 
+### Changed
+- `composer.json` and `etc/module.xml` name all Magento modules and Magewire that the code uses; the description mentions the customer
+  attribute sections.
+- CI checks the public requirements for security advisories. Dependabot no longer checks Composer: it cannot install Hyvä Checkout.
+- PHPStan also covers `Plugin` and ignores Magento's magic methods by class, not for every class.
+
 ## [0.1.3] - 2026-12-14
 
 ### Added

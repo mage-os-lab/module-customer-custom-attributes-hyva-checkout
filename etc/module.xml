@@ -11,6 +11,11 @@
         <sequence>
             <module name="MageOS_CustomerCustomAttributes"/>
             <module name="Hyva_Checkout"/>
+            <module name="Magento_Checkout"/>
+            <module name="Magento_Customer"/>
+            <module name="Magento_Eav"/>
+            <module name="Magento_Quote"/>
+            <module name="Magewirephp_Magewire"/>
         </sequence>
     </module>
 </config>
