@@ -1,9 +1,7 @@
 version: 2
 updates:
-  - package-ecosystem: composer
-    directory: /
-    schedule:
-      interval: weekly
+  # Composer is left out: Dependabot has to install every requirement, and Hyvä Checkout is a private package.
+  # The composer-audit job in ci.yml checks the public ones.
   - package-ecosystem: github-actions
     directory: /
     schedule:

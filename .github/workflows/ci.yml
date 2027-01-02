@@ -18,7 +18,7 @@ jobs:
         php: ['8.3', '8.4', '8.5']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           php-version: ${{ matrix.php }}
           extensions: dom
@@ -31,7 +31,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           php-version: '8.3'
           coverage: none
@@ -44,3 +44,24 @@ jobs:
           composer require --working-dir="$RUNNER_TEMP/phpcs" --no-interaction --no-progress magento/magento-coding-standard
       - name: Run PHPCS
         run: '"$RUNNER_TEMP/phpcs/vendor/bin/phpcs"'
+
+  # Hyvä Checkout is a private package and the main module audits its own requirements: both are left out here. For the same reason
+  # the Mage-OS check-extension workflow cannot run: it has to install the package.
+  composer-audit:
+    name: Security advisories of the public requirements
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: '8.3'
+          coverage: none
+      - name: Resolve the public requirements without installing them
+        run: |
+          composer remove --no-update --no-interaction hyva-themes/magento2-hyva-checkout mage-os/module-customer-custom-attributes
+          composer config repositories.mage-os composer https://mirror.mage-os.org/
+          composer config allow-plugins.magento/composer-dependency-version-audit-plugin false
+          composer update --no-install --no-interaction --no-progress
+      - name: Audit the resolved packages
+        # abandoned packages come in with Magento itself: listed, but they do not fail the job
+        run: composer audit --locked --no-dev --abandoned=report

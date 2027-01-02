@@ -2,7 +2,7 @@
 
 Hyvä Checkout integration for [mage-os/module-customer-custom-attributes](https://github.com/mage-os-lab/module-customer-custom-attributes).
 
-Version 0.1.3. **The version always follows the main module**: both packages are tagged with the same version
+Version 0.1.4. **The version always follows the main module**: both packages are tagged with the same version
 and should be installed on the same version.
 
 Install it together with Hyvä Checkout **1.3.15 or newer** (the first version with the EAV address attributes the main module hooks
@@ -29,6 +29,9 @@ summary section is shown on both steps, so a required attribute placed there alr
 checkout it is on the last step only. It stores the typed values on the quote (never on the customer account), blocks placing
 the order while a required value is missing and refreshes the other sections when a rule may show or hide their fields. The logic
 is in the main module's `Model/Checkout/CustomerCheckoutAttributes`.
+
+`Plugin/MarkHyvaCheckoutOrder` marks an order while Hyvä Checkout's Place Order places it (`Model/Checkout/HyvaCheckoutSections`, a source
+of the main module's `CheckoutSections`). Only for these orders the main module enforces the required fields of the sections.
 
 The browser script, the saved-address notice and the field templates stay in the main module.
 

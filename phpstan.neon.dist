@@ -11,10 +11,13 @@ parameters:
         - Magewire
         - Model
         - Observer
+        - Plugin
     reportUnmatchedIgnoredErrors: false
     ignoreErrors:
         - '#Parameter \#\d \$\w+ of method .* expects (string|string\|null|int\|string), Magento\\Framework\\Phrase given#'
-        - '#Call to an undefined method [\w\\]+::(set|get|has|uns|add|can)\w*\(#'
+        # Magic getter of Magento's EAV attribute; setAttribute() is in Hyvä Checkout's fields, not in their interface
+        - '#Call to an undefined method Magento\\Eav\\Model\\Entity\\Attribute\\AbstractAttribute::getValidateRules\(\)#'
+        - '#Call to an undefined method Hyva\\Checkout\\Model\\Form\\EntityFieldInterface::setAttribute\(\)#'
         - '#(unknown class|invalid type) .*(Factory|Extension\w*)(Interface)?\b#'
         - '#Constant BP not found#'
         # Magewire 3 only (Hyvä Checkout 3); on Magewire 1 the attribute is ignored at runtime

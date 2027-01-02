@@ -19,6 +19,7 @@ use MageOS\CustomerCustomAttributes\Service\ValidateRulesBuilder;
 use MageOS\CustomerCustomAttributes\Service\ValueNormalizer;
 use MageOS\CustomerCustomAttributes\Service\VisibilityResolver;
 use Magento\Checkout\Model\Session as CheckoutSession;
+use Magento\Eav\Model\Entity\Attribute\AbstractAttribute;
 
 /**
  * Hyvä Checkout shipping and billing address forms: hides the custom address attributes whose dependency rule or customer
@@ -136,10 +137,10 @@ class AttributeVisibilityModifier extends AbstractEntityFormModifier
     /**
      * Whether the attribute is shown as a group of checkboxes.
      *
-     * @param object $attribute
+     * @param AbstractAttribute $attribute
      * @return bool
      */
-    private function isCheckboxGroup(object $attribute): bool
+    private function isCheckboxGroup(AbstractAttribute $attribute): bool
     {
         return $this->rulesBuilder->getDisplay((string) $attribute->getFrontendInput(), (array) $attribute->getValidateRules())
             === ValidateRulesBuilder::DISPLAY_CHECKBOX;

@@ -30,7 +30,7 @@
     }
   },
   "notes": [
-    "No check-extension workflow and no composer audit: public CI cannot install Hyva Checkout (commercial)",
+    "No check-extension workflow: public CI cannot install Hyva Checkout (commercial). composer audit covers the public requirements only",
     "Test/Magento and PHPStan run only in a store that has Hyva Checkout and the main module, not in CI",
     "No integration tests of its own; the main module's browser tests exercise the checkout"
   ]
