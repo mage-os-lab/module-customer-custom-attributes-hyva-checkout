@@ -6,7 +6,7 @@ and the module uses [Semantic Versioning](https://semver.org/). The version alwa
 
 For what the module does, see the [user guide](https://github.com/mage-os-lab/module-customer-custom-attributes/blob/main/docs/guide/README.md) of the main module.
 
-## [Unreleased]
+## [0.1.4] - Unreleased
 
 ### Fixed
 - The module tells the main module which orders Hyvä Checkout places (`Plugin/MarkHyvaCheckoutOrder`). Other storefront orders (PayPal
